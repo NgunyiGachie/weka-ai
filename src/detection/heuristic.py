@@ -47,9 +47,9 @@ MODEL_TIERS: Dict[str, str] = {
 # Partial-match lookup so version suffixes (e.g. "claude-opus-4-7") resolve correctly
 def get_model_tier(model: str) -> str:
     model = model.lower().strip()
-    for known_model, tier in MODEL_TIERS.items():
-        if known_model in model:
-            return tier
+    for key in sorted(MODEL_TIERS.keys(), key=len, reverse=True):
+        if key in model:
+            return MODEL_TIERS[key]
     return "unknown"
 
 
