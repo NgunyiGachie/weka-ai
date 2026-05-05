@@ -29,28 +29,36 @@ GroupKey = Tuple[str, str, str]  # (feature_tag, task_type, model) — all norma
 # Model classification
 # ---------------------------------------------------------------------------
 
-FLAGSHIP_MODELS = {
-    "claude-opus-4-7",
-    "claude-opus-4-5",
-    "gpt-4o",
-    "gpt-4-turbo",
-    "gemini-ultra",
+MODEL_TIERS: Dict[str, str] = {
+    # OpenAI
+    "gpt-4o": "flagship",
+    "gpt-4-turbo": "flagship",
+    "gpt-4o-mini": "mid",
+    # Anthropic
+    "claude-opus": "flagship",
+    "claude-sonnet": "mid",
+    "claude-haiku": "economy",
+    # Google
+    "gemini-ultra": "flagship",
+    "gemini-pro": "mid",
+    "gemini-flash": "economy",
 }
 
-ECONOMY_MODELS = {
-    "claude-haiku-4-5-20251001",
-    "claude-haiku-4-5",
-    "gpt-4o-mini",
-    "gemini-flash",
-}
+# Partial-match lookup so version suffixes (e.g. "claude-opus-4-7") resolve correctly
+def get_model_tier(model: str) -> str:
+    model = model.lower().strip()
+    for known_model, tier in MODEL_TIERS.items():
+        if known_model in model:
+            return tier
+    return "unknown"
 
-# Recommended cheaper alternative for each flagship model
-FLAGSHIP_TO_ECONOMY: Dict[str, str] = {
-    "claude-opus-4-7": "claude-haiku-4-5",
-    "claude-opus-4-5": "claude-haiku-4-5",
+
+# Recommended downgrade target per flagship family
+RECOMMENDED_DOWNGRADES: Dict[str, str] = {
     "gpt-4o": "gpt-4o-mini",
     "gpt-4-turbo": "gpt-4o-mini",
-    "gemini-ultra": "gemini-flash",
+    "claude-opus": "claude-sonnet",
+    "gemini-ultra": "gemini-pro",
 }
 
 
@@ -171,7 +179,7 @@ def find_candidates(
     candidates: List[OverkillCandidate] = []
 
     for (feature_tag, task_type, model), group_events in groups.items():
-        if model not in FLAGSHIP_MODELS:
+        if get_model_tier(model) != "flagship":
             continue
         if len(group_events) < MIN_EVENTS:
             continue
@@ -189,7 +197,9 @@ def find_candidates(
                 feature_tag=feature_tag,
                 task_type=task_type,
                 model=model,
-                recommended_model=FLAGSHIP_TO_ECONOMY.get(model, "economy-model"),
+                recommended_model=next(
+                    (v for k, v in RECOMMENDED_DOWNGRADES.items() if k in model), "unknown"
+                ),
                 event_count=len(group_events),
                 observed_cost_usd=round(observed_cost, 4),
                 projected_monthly_cost_usd=round(observed_cost * scale, 4),
