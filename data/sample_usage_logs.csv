@@ -1,0 +1,106 @@
+request_id,timestamp,model,route,task_type,input_tokens,output_tokens,cost_usd,prompt_hash,cached,is_batch,agent_loop_id,turn_index,has_spend_ceiling,output_text
+req_001,2026-04-05T10:00:00Z,claude-opus-4-7,/api/classify,classification,148,24,0.004020,ph_cls_001,False,False,,,,"Category: Finance | Confidence: High"
+req_002,2026-04-06T11:30:00Z,claude-opus-4-7,/api/classify,classification,152,22,0.003930,ph_cls_002,False,False,,,,"Category: Legal | Confidence: High"
+req_003,2026-04-07T09:15:00Z,claude-opus-4-7,/api/classify,classification,145,26,0.004125,ph_cls_003,False,False,,,,"Category: HR | Confidence: Medium"
+req_004,2026-04-08T14:00:00Z,claude-opus-4-7,/api/classify,classification,160,20,0.003900,ph_cls_004,False,False,,,,"Category: Finance | Confidence: High"
+req_005,2026-04-09T10:30:00Z,claude-opus-4-7,/api/classify,classification,155,23,0.004050,ph_cls_005,False,False,,,,"Category: Operations | Confidence: High"
+req_006,2026-04-10T09:00:00Z,claude-opus-4-7,/api/classify,classification,140,28,0.004200,ph_cls_006,False,False,,,,"Category: Legal | Confidence: High"
+req_007,2026-04-11T11:00:00Z,claude-opus-4-7,/api/classify,classification,158,21,0.003885,ph_cls_007,False,False,,,,"Category: Finance | Confidence: High"
+req_008,2026-04-12T13:30:00Z,claude-opus-4-7,/api/classify,classification,150,25,0.004050,ph_cls_008,False,False,,,,"Category: IT | Confidence: High"
+req_009,2026-04-13T10:00:00Z,claude-opus-4-7,/api/classify,classification,165,19,0.003885,ph_cls_009,False,False,,,,"Category: HR | Confidence: High"
+req_010,2026-04-14T09:45:00Z,claude-opus-4-7,/api/classify,classification,148,24,0.004020,ph_cls_010,False,False,,,,"Category: Finance | Confidence: High"
+req_011,2026-04-15T11:15:00Z,claude-opus-4-7,/api/classify,classification,153,23,0.003975,ph_cls_011,False,False,,,,"Category: Legal | Confidence: Medium"
+req_012,2026-04-16T10:30:00Z,claude-opus-4-7,/api/classify,classification,147,25,0.004050,ph_cls_012,False,False,,,,"Category: Finance | Confidence: High"
+req_013,2026-04-17T14:00:00Z,claude-opus-4-7,/api/classify,classification,162,20,0.003930,ph_cls_013,False,False,,,,"Category: Operations | Confidence: High"
+req_014,2026-04-18T09:00:00Z,claude-opus-4-7,/api/classify,classification,155,22,0.003960,ph_cls_014,False,False,,,,"Category: IT | Confidence: High"
+req_015,2026-04-19T10:00:00Z,claude-opus-4-7,/api/classify,classification,150,24,0.004020,ph_cls_015,False,False,,,,"Category: Finance | Confidence: High"
+req_016,2026-04-20T11:30:00Z,claude-opus-4-7,/api/classify,classification,145,27,0.004200,ph_cls_016,False,False,,,,"Category: Legal | Confidence: High"
+req_017,2026-04-21T09:15:00Z,claude-opus-4-7,/api/classify,classification,158,21,0.003885,ph_cls_017,False,False,,,,"Category: Finance | Confidence: High"
+req_018,2026-04-22T13:00:00Z,claude-opus-4-7,/api/classify,classification,152,23,0.003990,ph_cls_018,False,False,,,,"Category: HR | Confidence: High"
+req_019,2026-04-23T10:00:00Z,claude-opus-4-7,/api/classify,classification,148,25,0.004050,ph_cls_019,False,False,,,,"Category: Finance | Confidence: High"
+req_020,2026-04-24T11:00:00Z,claude-opus-4-7,/api/classify,classification,155,22,0.003960,ph_cls_020,False,False,,,,"Category: Operations | Confidence: High"
+req_021,2026-04-05T10:30:00Z,claude-haiku-4-5-20251001,/api/classify,classification,148,22,0.000207,ph_cls_021,False,False,,,,"Category: Finance | Confidence: High"
+req_022,2026-04-10T11:00:00Z,claude-haiku-4-5-20251001,/api/classify,classification,150,20,0.000200,ph_cls_022,False,False,,,,"Category: Legal | Confidence: High"
+req_023,2026-04-15T09:30:00Z,claude-haiku-4-5-20251001,/api/classify,classification,145,24,0.000212,ph_cls_023,False,False,,,,"Category: Finance | Confidence: High"
+req_024,2026-04-20T14:00:00Z,claude-haiku-4-5-20251001,/api/classify,classification,152,21,0.000206,ph_cls_024,False,False,,,,"Category: IT | Confidence: High"
+req_025,2026-04-25T10:00:00Z,claude-haiku-4-5-20251001,/api/classify,classification,148,23,0.000211,ph_cls_025,False,False,,,,"Category: HR | Confidence: High"
+req_026,2026-04-05T08:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,1980,340,0.011040,ph_sum_001,False,False,,,,
+req_027,2026-04-08T09:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,1980,340,0.011040,ph_sum_001,False,False,,,,
+req_028,2026-04-12T10:30:00Z,claude-sonnet-4-6,/api/summarize,summarization,1980,340,0.011040,ph_sum_001,False,False,,,,
+req_029,2026-04-06T11:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,2150,360,0.011850,ph_sum_002,False,False,,,,
+req_030,2026-04-10T14:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,2150,360,0.011850,ph_sum_002,False,False,,,,
+req_031,2026-04-16T08:30:00Z,claude-sonnet-4-6,/api/summarize,summarization,2150,360,0.011850,ph_sum_002,False,False,,,,
+req_032,2026-04-07T10:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,1870,320,0.010410,ph_sum_003,False,False,,,,
+req_033,2026-04-13T13:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,1870,320,0.010410,ph_sum_003,False,False,,,,
+req_034,2026-04-19T09:15:00Z,claude-sonnet-4-6,/api/summarize,summarization,1870,320,0.010410,ph_sum_003,False,False,,,,
+req_035,2026-04-09T11:30:00Z,claude-sonnet-4-6,/api/summarize,summarization,2050,350,0.011400,ph_sum_004,False,False,,,,
+req_036,2026-04-15T15:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,2050,350,0.011400,ph_sum_004,False,False,,,,
+req_037,2026-04-22T10:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,2050,350,0.011400,ph_sum_004,False,False,,,,
+req_038,2026-04-11T09:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,1950,330,0.010800,ph_sum_005,False,False,,,,
+req_039,2026-04-17T11:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,1950,330,0.010800,ph_sum_005,False,False,,,,
+req_040,2026-04-24T14:00:00Z,claude-sonnet-4-6,/api/summarize,summarization,1950,330,0.010800,ph_sum_005,False,False,,,,
+req_041,2026-04-05T09:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,480,8,0.000416,ph_emb_001,False,False,,,,
+req_042,2026-04-09T10:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,480,8,0.000416,ph_emb_001,False,False,,,,
+req_043,2026-04-14T11:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,480,8,0.000416,ph_emb_001,False,False,,,,
+req_044,2026-04-06T10:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,520,8,0.000448,ph_emb_002,False,False,,,,
+req_045,2026-04-11T09:30:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,520,8,0.000448,ph_emb_002,False,False,,,,
+req_046,2026-04-18T14:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,520,8,0.000448,ph_emb_002,False,False,,,,
+req_047,2026-04-07T11:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,460,8,0.000400,ph_emb_003,False,False,,,,
+req_048,2026-04-13T10:30:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,460,8,0.000400,ph_emb_003,False,False,,,,
+req_049,2026-04-20T09:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,460,8,0.000400,ph_emb_003,False,False,,,,
+req_050,2026-04-08T08:30:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,500,8,0.000432,ph_emb_004,False,False,,,,
+req_051,2026-04-15T11:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,500,8,0.000432,ph_emb_004,False,False,,,,
+req_052,2026-04-23T13:00:00Z,claude-haiku-4-5-20251001,/api/embed,embedding,500,8,0.000432,ph_emb_004,False,False,,,,
+req_053,2026-04-05T11:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,8400,210,0.028350,ph_anl_001,False,False,,,,
+req_054,2026-04-06T10:30:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,9100,180,0.029430,ph_anl_002,False,False,,,,
+req_055,2026-04-07T09:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,7800,240,0.027000,ph_anl_003,False,False,,,,
+req_056,2026-04-08T14:30:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,11200,160,0.035760,ph_anl_004,False,False,,,,
+req_057,2026-04-09T11:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,8900,190,0.028350,ph_anl_005,False,False,,,,
+req_058,2026-04-10T10:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,10500,170,0.033900,ph_anl_006,False,False,,,,
+req_059,2026-04-11T13:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,8200,220,0.027900,ph_anl_007,False,False,,,,
+req_060,2026-04-12T09:30:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,9600,185,0.031575,ph_anl_008,False,False,,,,
+req_061,2026-04-13T11:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,7900,230,0.027150,ph_anl_009,False,False,,,,
+req_062,2026-04-14T10:30:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,10800,165,0.034950,ph_anl_010,False,False,,,,
+req_063,2026-04-15T09:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,8700,195,0.028125,ph_anl_011,False,False,,,,
+req_064,2026-04-16T14:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,9300,175,0.030525,ph_anl_012,False,False,,,,
+req_065,2026-04-17T11:30:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,8100,225,0.027675,ph_anl_013,False,False,,,,
+req_066,2026-04-18T10:00:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,11500,155,0.036825,ph_anl_014,False,False,,,,
+req_067,2026-04-19T09:30:00Z,claude-sonnet-4-6,/api/analyze-report,analysis,8600,200,0.027800,ph_anl_015,False,False,,,,
+req_068,2026-04-05T10:00:00Z,claude-opus-4-7,/api/agent-research,research,520,380,0.036300,ph_res_001,False,False,loop_001,1,False,
+req_069,2026-04-05T10:12:00Z,claude-opus-4-7,/api/agent-research,research,680,420,0.041400,ph_res_002,False,False,loop_001,2,False,
+req_070,2026-04-05T10:25:00Z,claude-opus-4-7,/api/agent-research,research,750,460,0.046500,ph_res_003,False,False,loop_001,3,False,
+req_071,2026-04-05T10:38:00Z,claude-opus-4-7,/api/agent-research,research,820,500,0.049500,ph_res_004,False,False,loop_001,4,False,
+req_072,2026-04-05T10:50:00Z,claude-opus-4-7,/api/agent-research,research,900,540,0.054000,ph_res_005,False,False,loop_001,5,False,
+req_073,2026-04-05T11:02:00Z,claude-opus-4-7,/api/agent-research,research,950,560,0.054750,ph_res_006,False,False,loop_001,6,False,
+req_074,2026-04-10T14:00:00Z,claude-opus-4-7,/api/agent-research,research,510,370,0.035250,ph_res_007,False,False,loop_002,1,False,
+req_075,2026-04-10T14:14:00Z,claude-opus-4-7,/api/agent-research,research,670,410,0.038250,ph_res_008,False,False,loop_002,2,False,
+req_076,2026-04-10T14:28:00Z,claude-opus-4-7,/api/agent-research,research,740,450,0.044250,ph_res_009,False,False,loop_002,3,False,
+req_077,2026-04-10T14:41:00Z,claude-opus-4-7,/api/agent-research,research,810,490,0.047250,ph_res_010,False,False,loop_002,4,False,
+req_078,2026-04-10T14:53:00Z,claude-opus-4-7,/api/agent-research,research,880,530,0.051750,ph_res_011,False,False,loop_002,5,False,
+req_079,2026-04-10T15:05:00Z,claude-opus-4-7,/api/agent-research,research,940,555,0.053813,ph_res_012,False,False,loop_002,6,False,
+req_080,2026-04-18T09:00:00Z,claude-opus-4-7,/api/agent-research,research,530,390,0.036750,ph_res_013,False,False,loop_003,1,False,
+req_081,2026-04-18T09:13:00Z,claude-opus-4-7,/api/agent-research,research,690,430,0.040500,ph_res_014,False,False,loop_003,2,False,
+req_082,2026-04-18T09:26:00Z,claude-opus-4-7,/api/agent-research,research,760,470,0.046875,ph_res_015,False,False,loop_003,3,False,
+req_083,2026-04-18T09:39:00Z,claude-opus-4-7,/api/agent-research,research,830,510,0.049500,ph_res_016,False,False,loop_003,4,False,
+req_084,2026-04-18T09:51:00Z,claude-opus-4-7,/api/agent-research,research,910,550,0.054750,ph_res_017,False,False,loop_003,5,False,
+req_085,2026-04-18T10:03:00Z,claude-opus-4-7,/api/agent-research,research,960,565,0.055313,ph_res_018,False,False,loop_003,6,False,
+req_086,2026-04-05T08:00:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2800,950,0.022650,ph_rpt_001,False,False,,,,
+req_087,2026-04-06T09:30:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,3100,1020,0.024600,ph_rpt_002,False,False,,,,
+req_088,2026-04-07T10:00:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2950,980,0.023550,ph_rpt_003,False,False,,,,
+req_089,2026-04-08T11:30:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,3200,1050,0.025350,ph_rpt_004,False,False,,,,
+req_090,2026-04-09T08:15:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2900,960,0.023100,ph_rpt_005,False,False,,,,
+req_091,2026-04-10T09:45:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,3050,1000,0.024150,ph_rpt_006,False,False,,,,
+req_092,2026-04-11T10:30:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2850,940,0.022650,ph_rpt_007,False,False,,,,
+req_093,2026-04-12T08:00:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,3150,1030,0.024900,ph_rpt_008,False,False,,,,
+req_094,2026-04-13T09:30:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2980,970,0.023640,ph_rpt_009,False,False,,,,
+req_095,2026-04-14T10:00:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,3080,1010,0.024390,ph_rpt_010,False,False,,,,
+req_096,2026-04-15T08:30:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2920,955,0.023085,ph_rpt_011,False,False,,,,
+req_097,2026-04-16T09:15:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,3120,1040,0.025110,ph_rpt_012,False,False,,,,
+req_098,2026-04-17T10:45:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2870,945,0.022785,ph_rpt_013,False,False,,,,
+req_099,2026-04-18T08:00:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,3180,1060,0.025560,ph_rpt_014,False,False,,,,
+req_100,2026-04-19T09:30:00Z,claude-sonnet-4-6,/api/generate-report,report_generation,2960,975,0.023625,ph_rpt_015,False,False,,,,
+req_101,2026-04-10T14:00:00Z,claude-sonnet-4-6,/api/qa,qa,1200,280,0.007800,ph_qa_001,True,False,,,,
+req_102,2026-04-15T10:30:00Z,claude-haiku-4-5-20251001,/api/qa,qa,950,200,0.001560,ph_qa_002,True,False,,,,
+req_103,2026-04-18T11:00:00Z,claude-sonnet-4-6,/api/qa,qa,1100,260,0.007500,ph_qa_003,True,False,,,,
+req_104,2026-04-22T09:30:00Z,claude-haiku-4-5-20251001,/api/qa,qa,980,210,0.001624,ph_qa_004,True,False,,,,
+req_105,2026-04-25T14:00:00Z,claude-sonnet-4-6,/api/qa,qa,1150,270,0.007800,ph_qa_005,True,False,,,,
