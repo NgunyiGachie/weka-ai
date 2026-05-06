@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List
+from typing import Dict, List
 
 from src.reporting.findings import FindingRecord
 
@@ -91,12 +91,22 @@ def _section_executive_summary(findings: List[FindingRecord]) -> str:
     total_annual = sum(f.estimated_annual_savings_usd for f in findings)
     top = max(findings, key=lambda f: f.estimated_monthly_savings_usd)
 
+    concentration = _calculate_provider_concentration(findings)
+    concentration_lines = [
+        f"- {provider}: {pct}%"
+        for provider, pct in concentration.items()
+    ]
+
     lines += [
         f"- **Findings detected:** {len(findings)}",
         f"- **Total projected monthly spend analyzed:** {_format_money(total_spend)}",
         f"- **Total estimated monthly savings:** {_format_money(total_savings)}",
         f"- **Total estimated annual savings:** {_format_money(total_annual)}",
         f"- **Highest-value finding:** `{top.feature_tag}` — {_format_money(top.estimated_monthly_savings_usd)}/month",
+        "",
+        "**Provider spend distribution (analyzed findings):**",
+        "",
+    ] + concentration_lines + [
         "",
         "> **Note:** Findings are statistical estimates derived from token usage patterns",
         "> and published model pricing. Stage 2 quality evaluation (quality_evaluator.py)",
@@ -183,3 +193,31 @@ def _format_confidence(value: float) -> str:
     else:
         label = "Low"
     return f"{label} ({value:.2f})"
+
+
+def _infer_provider(model: str) -> str:
+    m = model.lower()
+    if any(k in m for k in ("gpt-", "o1-", "o3-", "o4-")):
+        return "OpenAI"
+    if "claude-" in m:
+        return "Anthropic"
+    if "gemini-" in m:
+        return "Google"
+    return "Other"
+
+
+def _calculate_provider_concentration(findings: List[FindingRecord]) -> Dict[str, float]:
+    """Return provider → % of analyzed monthly spend, sorted by spend descending."""
+    spend: Dict[str, float] = {}
+    for f in findings:
+        provider = _infer_provider(f.current_model)
+        spend[provider] = spend.get(provider, 0.0) + f.projected_monthly_cost_usd
+
+    total = sum(spend.values())
+    if total == 0:
+        return {}
+
+    return {
+        provider: round(value / total * 100, 1)
+        for provider, value in sorted(spend.items(), key=lambda x: x[1], reverse=True)
+    }

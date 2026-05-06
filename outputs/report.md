@@ -1,14 +1,20 @@
 # Weka AI Spend Intelligence Report
 
-_Generated: 2026-05-06 10:16 UTC_
+_Generated: 2026-05-06 11:39 UTC_
 
 ## Executive Summary
 
 - **Findings detected:** 8
-- **Total projected monthly spend analyzed:** $30.83
-- **Total estimated monthly savings:** $25.43
-- **Total estimated annual savings:** $305.19
-- **Highest-value finding:** `email-classifier` — $9.55/month
+- **Total projected monthly spend analyzed:** $49.06
+- **Total estimated monthly savings:** $39.92
+- **Total estimated annual savings:** $479.08
+- **Highest-value finding:** `email-classifier` — $11.69/month
+
+**Provider spend distribution (analyzed findings):**
+
+- Anthropic: 90.3%
+- OpenAI: 8.1%
+- Google: 1.6%
 
 > **Note:** Findings are statistical estimates derived from token usage patterns
 > and published model pricing. Stage 2 quality evaluation (quality_evaluator.py)
@@ -18,14 +24,14 @@ _Generated: 2026-05-06 10:16 UTC_
 
 | Waste Category | Feature | Task | Current Model | Recommended Model | Monthly Savings | Savings % | Confidence |
 |---|---|---|---|---|---|---|---|
-| model_overkill | `email-classifier` | classification | `claude-opus-4-7` | `claude-sonnet` | $9.55 | 80.0% | High (0.80) |
-| model_overkill | `entity-tagger` | entity_extraction | `claude-opus-4-7` | `claude-sonnet` | $7.88 | 80.0% | High (0.80) |
-| model_overkill | `content-tagger` | tagging | `claude-opus-4-7` | `claude-sonnet` | $2.62 | 80.0% | High (0.85) |
-| model_overkill | `intent-router` | intent_detection | `gpt-4o-2024-05-13` | `gpt-4o-mini` | $1.67 | 96.9% | High (0.85) |
-| model_overkill | `sentiment-analyzer` | sentiment_analysis | `gpt-4o-2024-05-13` | `gpt-4o-mini` | $1.33 | 96.9% | High (0.85) |
-| model_overkill | `keyword-extractor` | keyword_extraction | `gemini-ultra-1.0` | `gemini-pro` | $1.08 | 80.9% | High (0.80) |
-| model_overkill | `routing-classifier` | routing | `gpt-4o-2024-05-13` | `gpt-4o-mini` | $0.68 | 96.9% | High (0.85) |
-| model_overkill | `boolean-checker` | boolean_check | `gpt-4-turbo-2024-04-09` | `gpt-4o-mini` | $0.61 | 98.4% | High (0.85) |
+| model_overkill | `email-classifier` | classification | `claude-opus-4-7` | `claude-sonnet` | $11.69 | 80.0% | High (0.85) |
+| model_overkill | `entity-tagger` | entity_extraction | `claude-opus-4-7` | `claude-sonnet` | $10.11 | 80.0% | High (0.85) |
+| model_overkill | `review-sentiment` | sentiment_analysis | `claude-opus-4-7` | `claude-sonnet` | $8.53 | 80.0% | High (0.85) |
+| model_overkill | `fraud-review` | classification | `gpt-4o-2024-05-13` | `gpt-4o-mini` | $3.01 | 96.8% | High (0.80) |
+| model_overkill | `content-tagger` | tagging | `claude-opus-4-7` | `claude-sonnet` | $2.74 | 80.0% | High (0.85) |
+| model_overkill | `keyword-flagging` | keyword_extraction | `claude-opus-4-7` | `claude-sonnet` | $2.37 | 80.0% | High (0.85) |
+| model_overkill | `customer-routing` | routing | `gpt-4o-2024-05-13` | `gpt-4o-mini` | $0.84 | 96.8% | High (0.85) |
+| model_overkill | `intent-labeler` | intent_detection | `gemini-ultra-1.0` | `gemini-pro` | $0.64 | 81.0% | High (0.85) |
 
 ## Detailed Findings
 
@@ -35,20 +41,21 @@ _Generated: 2026-05-06 10:16 UTC_
 - **Task:** classification
 - **Current model:** `claude-opus-4-7`
 - **Recommended model:** `claude-sonnet`
-- **Events analyzed:** 1,000
-- **Input tokens analyzed:** 598,206
-- **Output tokens analyzed:** 39,547
-- **Projected monthly cost:** $11.94
-- **Projected cost if downgraded:** $2.39
-- **Estimated monthly savings:** $9.55
-- **Estimated annual savings:** $114.62
+- **Events analyzed:** 430
+- **Input tokens analyzed:** 158,306
+- **Output tokens analyzed:** 13,788
+- **Projected monthly cost:** $14.61
+- **Projected cost if downgraded:** $2.92
+- **Estimated monthly savings:** $11.69
+- **Estimated annual savings:** $140.24
 - **Savings percentage:** 80.0%
-- **Stage 1 confidence:** High (0.80)
+- **Stage 1 confidence:** High (0.85)
 
 **Confidence drivers (Stage 1 signals):**
 
 - task_type 'classification' is low-complexity
-- avg output is 40 tokens (≤150 threshold)
+- avg output is 32 tokens (≤150 threshold)
+- avg input is 368 tokens (≤500 threshold)
 
 **Next step:**
 
@@ -60,20 +67,21 @@ Run Stage 2 quality evaluation to verify the recommended model produces equivale
 - **Task:** entity_extraction
 - **Current model:** `claude-opus-4-7`
 - **Recommended model:** `claude-sonnet`
-- **Events analyzed:** 600
-- **Input tokens analyzed:** 477,817
-- **Output tokens analyzed:** 35,749
-- **Projected monthly cost:** $9.85
-- **Projected cost if downgraded:** $1.97
-- **Estimated monthly savings:** $7.88
-- **Estimated annual savings:** $94.54
+- **Events analyzed:** 289
+- **Input tokens analyzed:** 130,169
+- **Output tokens analyzed:** 13,271
+- **Projected monthly cost:** $12.63
+- **Projected cost if downgraded:** $2.53
+- **Estimated monthly savings:** $10.11
+- **Estimated annual savings:** $121.28
 - **Savings percentage:** 80.0%
-- **Stage 1 confidence:** High (0.80)
+- **Stage 1 confidence:** High (0.85)
 
 **Confidence drivers (Stage 1 signals):**
 
 - task_type 'entity_extraction' is low-complexity
-- avg output is 60 tokens (≤150 threshold)
+- avg output is 46 tokens (≤150 threshold)
+- avg input is 450 tokens (≤500 threshold)
 
 **Next step:**
 
@@ -81,25 +89,25 @@ Run Stage 2 quality evaluation to verify the recommended model produces equivale
 
 ### Finding 3: Model Overkill
 
-- **Feature:** `content-tagger`
-- **Task:** tagging
+- **Feature:** `review-sentiment`
+- **Task:** sentiment_analysis
 - **Current model:** `claude-opus-4-7`
 - **Recommended model:** `claude-sonnet`
-- **Events analyzed:** 400
-- **Input tokens analyzed:** 160,229
-- **Output tokens analyzed:** 11,685
-- **Projected monthly cost:** $3.28
-- **Projected cost if downgraded:** $0.66
-- **Estimated monthly savings:** $2.62
-- **Estimated annual savings:** $31.49
+- **Events analyzed:** 360
+- **Input tokens analyzed:** 131,120
+- **Output tokens analyzed:** 6,965
+- **Projected monthly cost:** $10.67
+- **Projected cost if downgraded:** $2.13
+- **Estimated monthly savings:** $8.53
+- **Estimated annual savings:** $102.41
 - **Savings percentage:** 80.0%
 - **Stage 1 confidence:** High (0.85)
 
 **Confidence drivers (Stage 1 signals):**
 
-- task_type 'tagging' is low-complexity
-- avg output is 29 tokens (≤150 threshold)
-- avg input is 401 tokens (≤500 threshold)
+- task_type 'sentiment_analysis' is low-complexity
+- avg output is 19 tokens (≤150 threshold)
+- avg input is 364 tokens (≤500 threshold)
 
 **Next step:**
 
@@ -107,25 +115,24 @@ Run Stage 2 quality evaluation to verify the recommended model produces equivale
 
 ### Finding 4: Model Overkill
 
-- **Feature:** `intent-router`
-- **Task:** intent_detection
+- **Feature:** `fraud-review`
+- **Task:** classification
 - **Current model:** `gpt-4o-2024-05-13`
 - **Recommended model:** `gpt-4o-mini`
-- **Events analyzed:** 1,500
-- **Input tokens analyzed:** 302,194
-- **Output tokens analyzed:** 14,151
-- **Projected monthly cost:** $1.72
-- **Projected cost if downgraded:** $0.05
-- **Estimated monthly savings:** $1.67
-- **Estimated annual savings:** $20.03
-- **Savings percentage:** 96.9%
-- **Stage 1 confidence:** High (0.85)
+- **Events analyzed:** 229
+- **Input tokens analyzed:** 121,631
+- **Output tokens analyzed:** 7,821
+- **Projected monthly cost:** $3.11
+- **Projected cost if downgraded:** $0.10
+- **Estimated monthly savings:** $3.01
+- **Estimated annual savings:** $36.13
+- **Savings percentage:** 96.8%
+- **Stage 1 confidence:** High (0.80)
 
 **Confidence drivers (Stage 1 signals):**
 
-- task_type 'intent_detection' is low-complexity
-- avg output is 9 tokens (≤150 threshold)
-- avg input is 201 tokens (≤500 threshold)
+- task_type 'classification' is low-complexity
+- avg output is 34 tokens (≤150 threshold)
 
 **Next step:**
 
@@ -133,25 +140,25 @@ Run Stage 2 quality evaluation to verify the recommended model produces equivale
 
 ### Finding 5: Model Overkill
 
-- **Feature:** `sentiment-analyzer`
-- **Task:** sentiment_analysis
-- **Current model:** `gpt-4o-2024-05-13`
-- **Recommended model:** `gpt-4o-mini`
-- **Events analyzed:** 800
-- **Input tokens analyzed:** 239,879
-- **Output tokens analyzed:** 11,629
-- **Projected monthly cost:** $1.37
-- **Projected cost if downgraded:** $0.04
-- **Estimated monthly savings:** $1.33
-- **Estimated annual savings:** $15.97
-- **Savings percentage:** 96.9%
+- **Feature:** `content-tagger`
+- **Task:** tagging
+- **Current model:** `claude-opus-4-7`
+- **Recommended model:** `claude-sonnet`
+- **Events analyzed:** 172
+- **Input tokens analyzed:** 36,094
+- **Output tokens analyzed:** 3,419
+- **Projected monthly cost:** $3.42
+- **Projected cost if downgraded:** $0.68
+- **Estimated monthly savings:** $2.74
+- **Estimated annual savings:** $32.82
+- **Savings percentage:** 80.0%
 - **Stage 1 confidence:** High (0.85)
 
 **Confidence drivers (Stage 1 signals):**
 
-- task_type 'sentiment_analysis' is low-complexity
-- avg output is 15 tokens (≤150 threshold)
-- avg input is 300 tokens (≤500 threshold)
+- task_type 'tagging' is low-complexity
+- avg output is 20 tokens (≤150 threshold)
+- avg input is 210 tokens (≤500 threshold)
 
 **Next step:**
 
@@ -159,24 +166,25 @@ Run Stage 2 quality evaluation to verify the recommended model produces equivale
 
 ### Finding 6: Model Overkill
 
-- **Feature:** `keyword-extractor`
+- **Feature:** `keyword-flagging`
 - **Task:** keyword_extraction
-- **Current model:** `gemini-ultra-1.0`
-- **Recommended model:** `gemini-pro`
-- **Events analyzed:** 300
-- **Input tokens analyzed:** 150,434
-- **Output tokens analyzed:** 13,718
-- **Projected monthly cost:** $1.34
-- **Projected cost if downgraded:** $0.26
-- **Estimated monthly savings:** $1.08
-- **Estimated annual savings:** $13.01
-- **Savings percentage:** 80.9%
-- **Stage 1 confidence:** High (0.80)
+- **Current model:** `claude-opus-4-7`
+- **Recommended model:** `claude-sonnet`
+- **Events analyzed:** 92
+- **Input tokens analyzed:** 28,377
+- **Output tokens analyzed:** 3,544
+- **Projected monthly cost:** $2.96
+- **Projected cost if downgraded:** $0.59
+- **Estimated monthly savings:** $2.37
+- **Estimated annual savings:** $28.45
+- **Savings percentage:** 80.0%
+- **Stage 1 confidence:** High (0.85)
 
 **Confidence drivers (Stage 1 signals):**
 
 - task_type 'keyword_extraction' is low-complexity
-- avg output is 46 tokens (≤150 threshold)
+- avg output is 39 tokens (≤150 threshold)
+- avg input is 308 tokens (≤500 threshold)
 
 **Next step:**
 
@@ -184,25 +192,25 @@ Run Stage 2 quality evaluation to verify the recommended model produces equivale
 
 ### Finding 7: Model Overkill
 
-- **Feature:** `routing-classifier`
+- **Feature:** `customer-routing`
 - **Task:** routing
 - **Current model:** `gpt-4o-2024-05-13`
 - **Recommended model:** `gpt-4o-mini`
-- **Events analyzed:** 500
-- **Input tokens analyzed:** 124,379
-- **Output tokens analyzed:** 5,630
-- **Projected monthly cost:** $0.71
-- **Projected cost if downgraded:** $0.02
-- **Estimated monthly savings:** $0.68
-- **Estimated annual savings:** $8.21
-- **Savings percentage:** 96.9%
+- **Events analyzed:** 192
+- **Input tokens analyzed:** 33,032
+- **Output tokens analyzed:** 2,444
+- **Projected monthly cost:** $0.86
+- **Projected cost if downgraded:** $0.03
+- **Estimated monthly savings:** $0.84
+- **Estimated annual savings:** $10.05
+- **Savings percentage:** 96.8%
 - **Stage 1 confidence:** High (0.85)
 
 **Confidence drivers (Stage 1 signals):**
 
 - task_type 'routing' is low-complexity
-- avg output is 11 tokens (≤150 threshold)
-- avg input is 249 tokens (≤500 threshold)
+- avg output is 13 tokens (≤150 threshold)
+- avg input is 172 tokens (≤500 threshold)
 
 **Next step:**
 
@@ -210,25 +218,25 @@ Run Stage 2 quality evaluation to verify the recommended model produces equivale
 
 ### Finding 8: Model Overkill
 
-- **Feature:** `boolean-checker`
-- **Task:** boolean_check
-- **Current model:** `gpt-4-turbo-2024-04-09`
-- **Recommended model:** `gpt-4o-mini`
-- **Events analyzed:** 350
-- **Input tokens analyzed:** 51,601
-- **Output tokens analyzed:** 3,450
-- **Projected monthly cost:** $0.62
-- **Projected cost if downgraded:** $0.01
-- **Estimated monthly savings:** $0.61
-- **Estimated annual savings:** $7.32
-- **Savings percentage:** 98.4%
+- **Feature:** `intent-labeler`
+- **Task:** intent_detection
+- **Current model:** `gemini-ultra-1.0`
+- **Recommended model:** `gemini-pro`
+- **Events analyzed:** 107
+- **Input tokens analyzed:** 21,290
+- **Output tokens analyzed:** 1,693
+- **Projected monthly cost:** $0.79
+- **Projected cost if downgraded:** $0.15
+- **Estimated monthly savings:** $0.64
+- **Estimated annual savings:** $7.69
+- **Savings percentage:** 81.0%
 - **Stage 1 confidence:** High (0.85)
 
 **Confidence drivers (Stage 1 signals):**
 
-- task_type 'boolean_check' is low-complexity
-- avg output is 10 tokens (≤150 threshold)
-- avg input is 147 tokens (≤500 threshold)
+- task_type 'intent_detection' is low-complexity
+- avg output is 16 tokens (≤150 threshold)
+- avg input is 199 tokens (≤500 threshold)
 
 **Next step:**
 
