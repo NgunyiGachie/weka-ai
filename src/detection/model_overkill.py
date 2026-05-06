@@ -2,12 +2,12 @@
 Stage 1.5 of Model Overkill detection: cost savings estimation.
 
 Converts OverkillCandidate objects (from heuristic.py) into structured
-ModelOverkillFinding objects with concrete cost savings estimates.
+ModelOverkillFinding objects with projected cost savings estimates.
 
-No LLM calls are made here. This stage only calculates what savings are
-possible if the recommended cheaper model were used instead. Quality
-validation happens in Stage 2 (quality_evaluator.py), which either
-confirms or rejects each finding based on actual output comparison.
+These findings are ESTIMATED, not confirmed. Savings are calculated purely
+from token counts and model pricing. Quality validation happens in Stage 2
+(quality_evaluator.py), which verifies whether the cheaper model actually
+produces equivalent output before a finding is surfaced to the user.
 
 Public interface:
     analyze_candidates(candidates) -> List[ModelOverkillFinding]
@@ -22,16 +22,18 @@ from src.detection.heuristic import OverkillCandidate
 
 # ---------------------------------------------------------------------------
 # Model pricing  (USD per 1M tokens: input, output)
-# Uses partial-key matching so version suffixes resolve correctly.
+# Pricing snapshot date: 2026-05
+# Keys use partial matching — longer keys must come first in the sort so that
+# "gpt-4o-mini" matches before "gpt-4o". See _get_pricing().
 # ---------------------------------------------------------------------------
 
 MODEL_PRICING: Dict[str, Tuple[float, float]] = {
     # OpenAI
-    "gpt-4o-mini": (0.15, 0.60),   # more specific key first
+    "gpt-4o-mini": (0.15, 0.60),
     "gpt-4o": (5.00, 15.00),
     "gpt-4-turbo": (10.00, 30.00),
     # Anthropic
-    "claude-haiku": (0.80, 4.00),  # more specific key first
+    "claude-haiku": (0.80, 4.00),
     "claude-sonnet": (3.00, 15.00),
     "claude-opus": (15.00, 75.00),
     # Google
@@ -39,8 +41,6 @@ MODEL_PRICING: Dict[str, Tuple[float, float]] = {
     "gemini-pro": (1.25, 5.00),
     "gemini-ultra": (7.00, 21.00),
 }
-
-_FALLBACK_PRICING: Tuple[float, float] = (3.00, 15.00)  # mid-tier estimate if unknown
 
 
 # ---------------------------------------------------------------------------
@@ -50,25 +50,25 @@ _FALLBACK_PRICING: Tuple[float, float] = (3.00, 15.00)  # mid-tier estimate if u
 @dataclass
 class ModelOverkillFinding:
     """
-    A model overkill finding with projected cost savings.
+    An estimated model overkill finding. Not yet quality-validated.
 
-    Produced by Stage 1.5. Pass to Stage 2 (quality_evaluator.py) for
-    LLM-based quality validation before surfacing to the user as a confirmed
-    finding. Savings estimates here are based on pricing ratios only —
-    quality has not yet been verified.
+    Produced by Stage 1.5 (model_overkill.py). All cost figures are projections
+    based on token counts and published pricing — they represent potential savings
+    only. Pass to Stage 2 (quality_evaluator.py) to confirm the cheaper model
+    produces equivalent output before treating this as an actionable finding.
 
     Attributes:
-        feature_tag:                      Application feature or route.
-        task_type:                        Task being performed.
-        current_model:                    Flagship model currently in use.
-        recommended_model:                Cheaper alternative to evaluate.
-        event_count:                      Observed events in the log window.
-        projected_monthly_cost_usd:       Monthly cost at current model.
+        feature_tag:                          Application feature or route.
+        task_type:                            Task being performed.
+        current_model:                        Flagship model currently in use.
+        recommended_model:                    Cheaper alternative to evaluate.
+        event_count:                          Observed events in the log window.
+        projected_monthly_cost_usd:           Monthly cost at current model.
         projected_monthly_cost_if_downgraded: Monthly cost at cheaper model.
-        estimated_monthly_savings_usd:    Difference between the two.
-        savings_percentage:               Saving as a % of current cost.
-        heuristic_confidence:             0–1 score from Stage 1.
-        reasons:                          Heuristic signals that fired.
+        estimated_monthly_savings_usd:        Difference between the two.
+        savings_percentage:                   Saving as % of current cost.
+        heuristic_confidence:                 0–1 score from Stage 1.
+        reasons:                              Heuristic signals that fired.
     """
     feature_tag: str
     task_type: str
@@ -89,16 +89,19 @@ class ModelOverkillFinding:
 
 def analyze_candidates(candidates: List[OverkillCandidate]) -> List[ModelOverkillFinding]:
     """
-    Convert heuristic candidates into structured findings with savings estimates.
+    Convert heuristic candidates into estimated findings with savings projections.
 
-    Skips candidates where a positive saving cannot be calculated (e.g. unknown
-    model pricing, or recommended model turns out to be more expensive).
+    Skips candidates when:
+      - projected_monthly_cost_usd is zero or negative
+      - pricing is unknown for the current or recommended model
+      - calculated savings are zero or negative
 
     Args:
         candidates: Output of heuristic.find_candidates().
 
     Returns:
         List[ModelOverkillFinding] sorted by estimated_monthly_savings_usd desc.
+        All findings are estimated only — confirm with quality_evaluator.py.
     """
     findings: List[ModelOverkillFinding] = []
 
@@ -115,18 +118,19 @@ def analyze_candidates(candidates: List[OverkillCandidate]) -> List[ModelOverkil
 # ---------------------------------------------------------------------------
 
 def _build_finding(candidate: OverkillCandidate) -> Optional[ModelOverkillFinding]:
-    downgraded_cost = _estimate_downgraded_cost(candidate)
-    savings = round(candidate.projected_monthly_cost_usd - downgraded_cost, 4)
+    if candidate.projected_monthly_cost_usd <= 0:
+        return None
 
+    downgraded_cost = _estimate_downgraded_cost(candidate)
+    if downgraded_cost is None:
+        return None
+
+    savings = round(candidate.projected_monthly_cost_usd - downgraded_cost, 4)
     if savings <= 0:
         return None
 
-    savings_pct = round(
-        savings / candidate.projected_monthly_cost_usd * 100
-        if candidate.projected_monthly_cost_usd > 0
-        else 0.0,
-        1,
-    )
+    # projected_monthly_cost_usd > 0 is guaranteed above, so no divide-by-zero
+    savings_pct = round(savings / candidate.projected_monthly_cost_usd * 100, 1)
 
     return ModelOverkillFinding(
         feature_tag=candidate.feature_tag,
@@ -143,15 +147,24 @@ def _build_finding(candidate: OverkillCandidate) -> Optional[ModelOverkillFindin
     )
 
 
-def _estimate_downgraded_cost(candidate: OverkillCandidate) -> float:
+def _estimate_downgraded_cost(candidate: OverkillCandidate) -> Optional[float]:
     """
-    Estimate monthly cost if the recommended cheaper model were used instead.
+    Estimate the monthly cost if the recommended cheaper model were used instead.
 
-    Uses a pricing ratio applied to the candidate's already-projected monthly
-    cost, so day_span does not need to be passed through.
+    Returns None if pricing is unknown for either model — the finding is then
+    skipped rather than surfaced with a fabricated number.
+
+    Uses a pricing ratio against the candidate's already-projected monthly cost
+    so day_span does not need to be passed through.
     """
-    current_in, current_out = _get_pricing(candidate.model)
-    rec_in, rec_out = _get_pricing(candidate.recommended_model)
+    current_pricing = _get_pricing(candidate.model)
+    rec_pricing = _get_pricing(candidate.recommended_model)
+
+    if current_pricing is None or rec_pricing is None:
+        return None
+
+    current_in, current_out = current_pricing
+    rec_in, rec_out = rec_pricing
 
     current_per_event = (
         candidate.avg_input_tokens * current_in
@@ -159,7 +172,7 @@ def _estimate_downgraded_cost(candidate: OverkillCandidate) -> float:
     ) / 1_000_000
 
     if current_per_event <= 0:
-        return candidate.projected_monthly_cost_usd
+        return None
 
     rec_per_event = (
         candidate.avg_input_tokens * rec_in
@@ -170,15 +183,16 @@ def _estimate_downgraded_cost(candidate: OverkillCandidate) -> float:
     return round(candidate.projected_monthly_cost_usd * ratio, 4)
 
 
-def _get_pricing(model: str) -> Tuple[float, float]:
+def _get_pricing(model: str) -> Optional[Tuple[float, float]]:
     """
     Return (input_price, output_price) per 1M tokens via partial model name match.
 
-    Keys in MODEL_PRICING are sorted longest-first so the most specific match
-    wins (e.g. "gpt-4o-mini" matches before "gpt-4o").
+    Sorts keys by length descending so specific names match before generic ones
+    (e.g. "gpt-4o-mini" matches before "gpt-4o"). Returns None if no match found
+    — callers must handle the missing-pricing case explicitly.
     """
     model = model.lower().strip()
     for key in sorted(MODEL_PRICING, key=len, reverse=True):
         if key in model:
             return MODEL_PRICING[key]
-    return _FALLBACK_PRICING
+    return None

@@ -2,7 +2,7 @@
 Stage 1 of Model Overkill detection: fast rule-based filtering.
 
 This module identifies *candidates* — groups of API calls where a flagship
-model is doing work that low-complexity signals suggest a cheaper model could
+model is doing work that low-complexity suggest a cheaper model could
 handle. No LLM calls are made here; this is purely statistical.
 
 Stage 2 (quality_evaluator.py) validates each candidate by sampling real
