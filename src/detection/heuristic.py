@@ -132,6 +132,8 @@ class OverkillCandidate:
     projected_monthly_cost_usd: float
     avg_input_tokens: float
     avg_output_tokens: float
+    total_input_tokens: int
+    total_output_tokens: int
     heuristic_confidence: float
     reasons: List[str]
     events: List[dict] = field(default_factory=list, repr=False)
@@ -189,8 +191,10 @@ def find_candidates(
             continue
 
         observed_cost = sum(e["cost_usd"] for e in group_events)
-        avg_in = sum(e["input_tokens"] for e in group_events) / len(group_events)
-        avg_out = sum(e["output_tokens"] for e in group_events) / len(group_events)
+        total_in = sum(e["input_tokens"] for e in group_events)
+        total_out = sum(e["output_tokens"] for e in group_events)
+        avg_in = total_in / len(group_events)
+        avg_out = total_out / len(group_events)
 
         candidates.append(
             OverkillCandidate(
@@ -205,6 +209,8 @@ def find_candidates(
                 projected_monthly_cost_usd=round(observed_cost * scale, 4),
                 avg_input_tokens=round(avg_in, 1),
                 avg_output_tokens=round(avg_out, 1),
+                total_input_tokens=total_in,
+                total_output_tokens=total_out,
                 heuristic_confidence=confidence,
                 reasons=reasons,
                 events=group_events,
@@ -241,7 +247,11 @@ def _evaluate_heuristics(
       - Low-complexity task type  →  +0.5 (base)
       - Short average output      →  +0.3
       - Short average input       →  +0.2
-      Maximum possible score: 1.0
+      Maximum Stage 1 score: 0.85
+
+    The cap at 0.85 is intentional. Stage 1 is statistical only — true confidence
+    requires Stage 2 quality evaluation to confirm the cheaper model produces
+    equivalent output. A score of 1.0 at this stage would be misleading.
     """
     if task_type not in LOW_COMPLEXITY_TASK_TYPES:
         return [], 0.0
@@ -271,4 +281,4 @@ def _evaluate_heuristics(
         )
         confidence += 0.2
 
-    return reasons, round(min(confidence, 1.0), 2)
+    return reasons, round(min(confidence, 0.85), 2)

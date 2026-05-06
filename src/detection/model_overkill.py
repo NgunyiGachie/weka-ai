@@ -63,11 +63,14 @@ class ModelOverkillFinding:
         current_model:                        Flagship model currently in use.
         recommended_model:                    Cheaper alternative to evaluate.
         event_count:                          Observed events in the log window.
+        total_input_tokens:                   Sum of input tokens across observed events.
+        total_output_tokens:                  Sum of output tokens across observed events.
         projected_monthly_cost_usd:           Monthly cost at current model.
         projected_monthly_cost_if_downgraded: Monthly cost at cheaper model.
         estimated_monthly_savings_usd:        Difference between the two.
+        estimated_annual_savings_usd:         Monthly savings × 12.
         savings_percentage:                   Saving as % of current cost.
-        heuristic_confidence:                 0–1 score from Stage 1.
+        heuristic_confidence:                 0–0.85 score from Stage 1 (capped).
         reasons:                              Heuristic signals that fired.
     """
     feature_tag: str
@@ -75,9 +78,12 @@ class ModelOverkillFinding:
     current_model: str
     recommended_model: str
     event_count: int
+    total_input_tokens: int
+    total_output_tokens: int
     projected_monthly_cost_usd: float
     projected_monthly_cost_if_downgraded: float
     estimated_monthly_savings_usd: float
+    estimated_annual_savings_usd: float
     savings_percentage: float
     heuristic_confidence: float
     reasons: List[str]
@@ -138,9 +144,12 @@ def _build_finding(candidate: OverkillCandidate) -> Optional[ModelOverkillFindin
         current_model=candidate.model,
         recommended_model=candidate.recommended_model,
         event_count=candidate.event_count,
+        total_input_tokens=candidate.total_input_tokens,
+        total_output_tokens=candidate.total_output_tokens,
         projected_monthly_cost_usd=candidate.projected_monthly_cost_usd,
         projected_monthly_cost_if_downgraded=downgraded_cost,
         estimated_monthly_savings_usd=savings,
+        estimated_annual_savings_usd=round(savings * 12, 4),
         savings_percentage=savings_pct,
         heuristic_confidence=candidate.heuristic_confidence,
         reasons=candidate.reasons,

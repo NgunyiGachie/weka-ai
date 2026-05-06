@@ -88,17 +88,19 @@ def _section_executive_summary(findings: List[FindingRecord]) -> str:
 
     total_spend = sum(f.projected_monthly_cost_usd for f in findings)
     total_savings = sum(f.estimated_monthly_savings_usd for f in findings)
+    total_annual = sum(f.estimated_annual_savings_usd for f in findings)
     top = max(findings, key=lambda f: f.estimated_monthly_savings_usd)
 
     lines += [
         f"- **Findings detected:** {len(findings)}",
         f"- **Total projected monthly spend analyzed:** {_format_money(total_spend)}",
         f"- **Total estimated monthly savings:** {_format_money(total_savings)}",
+        f"- **Total estimated annual savings:** {_format_money(total_annual)}",
         f"- **Highest-value finding:** `{top.feature_tag}` — {_format_money(top.estimated_monthly_savings_usd)}/month",
         "",
-        "> **Note:** All findings are estimates based on token usage and published model pricing.",
-        "> Stage 2 quality evaluation (quality_evaluator.py) must validate each finding",
-        "> before switching production traffic to the recommended model.",
+        "> **Note:** Findings are statistical estimates derived from token usage patterns",
+        "> and published model pricing. Stage 2 quality evaluation (quality_evaluator.py)",
+        "> must confirm model equivalence before any routing changes are made.",
     ]
     return "\n".join(lines)
 
@@ -132,7 +134,7 @@ def _section_detailed_findings(findings: List[FindingRecord]) -> str:
 
 
 def _finding_block(index: int, f: FindingRecord) -> str:
-    reason_lines = "\n".join(f"- {r}" for r in f.reasons)
+    driver_lines = "\n".join(f"- {r}" for r in f.reasons)
     return "\n".join([
         f"### Finding {index}: {f.waste_category.replace('_', ' ').title()}",
         "",
@@ -140,21 +142,24 @@ def _finding_block(index: int, f: FindingRecord) -> str:
         f"- **Task:** {f.task_type}",
         f"- **Current model:** `{f.current_model}`",
         f"- **Recommended model:** `{f.recommended_model}`",
-        f"- **Events affected:** {f.event_count:,}",
+        f"- **Events analyzed:** {f.event_count:,}",
+        f"- **Input tokens analyzed:** {f.total_input_tokens:,}",
+        f"- **Output tokens analyzed:** {f.total_output_tokens:,}",
         f"- **Projected monthly cost:** {_format_money(f.projected_monthly_cost_usd)}",
         f"- **Projected cost if downgraded:** {_format_money(f.projected_monthly_cost_if_downgraded)}",
         f"- **Estimated monthly savings:** {_format_money(f.estimated_monthly_savings_usd)}",
+        f"- **Estimated annual savings:** {_format_money(f.estimated_annual_savings_usd)}",
         f"- **Savings percentage:** {_format_percentage(f.savings_percentage)}",
-        f"- **Confidence:** {_format_confidence(f.confidence_score)}",
+        f"- **Stage 1 confidence:** {_format_confidence(f.confidence_score)}",
         "",
-        "**Why this was flagged:**",
+        "**Confidence drivers (Stage 1 signals):**",
         "",
-        reason_lines,
+        driver_lines,
         "",
-        "**Recommendation:**",
+        "**Next step:**",
         "",
-        "Test the recommended cheaper model on a representative sample before "
-        "switching production traffic.",
+        "Run Stage 2 quality evaluation to verify the recommended model produces "
+        "equivalent output on a representative sample before changing routing.",
     ])
 
 

@@ -43,9 +43,12 @@ class FindingRecord:
     current_model: str
     event_count: int
     recommended_model: str
+    total_input_tokens: int
+    total_output_tokens: int
     projected_monthly_cost_usd: float
     projected_monthly_cost_if_downgraded: float
     estimated_monthly_savings_usd: float
+    estimated_annual_savings_usd: float
     savings_percentage: float
     confidence_score: float
     reasons: List[str]
@@ -74,9 +77,12 @@ def _from_model_overkill(finding: ModelOverkillFinding) -> FindingRecord:
         current_model=finding.current_model,
         event_count=finding.event_count,
         recommended_model=finding.recommended_model,
+        total_input_tokens=finding.total_input_tokens,
+        total_output_tokens=finding.total_output_tokens,
         projected_monthly_cost_usd=finding.projected_monthly_cost_usd,
         projected_monthly_cost_if_downgraded=finding.projected_monthly_cost_if_downgraded,
         estimated_monthly_savings_usd=finding.estimated_monthly_savings_usd,
+        estimated_annual_savings_usd=finding.estimated_annual_savings_usd,
         savings_percentage=finding.savings_percentage,
         confidence_score=finding.heuristic_confidence,
         reasons=finding.reasons,
