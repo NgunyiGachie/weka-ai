@@ -1,6 +1,6 @@
 # Weka AI Spend Intelligence Report
 
-_Generated: 2026-05-06 11:39 UTC_
+_Generated: 2026-05-07 09:07 UTC_
 
 ## Executive Summary
 
