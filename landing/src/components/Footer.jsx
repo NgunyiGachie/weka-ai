@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
-            <span className="text-sm font-semibold text-zinc-300">Weka</span>
+            <span className="text-sm font-semibold text-zinc-300">GetWeka</span>
             <span className="text-xs text-zinc-700 font-mono">AI Spend Intelligence</span>
           </div>
           <p className="text-xs text-zinc-600 max-w-xs leading-relaxed">

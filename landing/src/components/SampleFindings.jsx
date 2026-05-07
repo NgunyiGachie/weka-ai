@@ -87,7 +87,7 @@ export default function SampleFindings() {
         >
           <p className="text-xs font-mono text-blue-400 uppercase tracking-widest mb-3">Sample Findings</p>
           <h2 className="text-3xl font-semibold text-zinc-100 mb-4 tracking-tight">
-            Not everything should be downgraded.<br className="hidden md:block" /> Weka tells you which is which.
+            Not everything should be downgraded.<br className="hidden md:block" /> GetWeka tells you which is which.
           </h2>
           <p className="text-zinc-400 text-[15px] max-w-2xl leading-relaxed">
             Findings include both optimization candidates and confirmed legitimate usage.

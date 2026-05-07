@@ -5,7 +5,7 @@ export default function Nav() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/60 bg-zinc-950/90 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-semibold text-zinc-100 tracking-tight">Weka</span>
+          <span className="text-sm font-semibold text-zinc-100 tracking-tight">GetWeka</span>
           <span className="hidden sm:block text-xs text-zinc-600 font-mono border-l border-zinc-800 pl-3">
             AI Spend Intelligence
           </span>

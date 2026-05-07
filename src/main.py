@@ -1,5 +1,5 @@
 """
-Weka AI — Model Overkill detection pipeline (MVP).
+GetWeka AI — Model Overkill detection pipeline (MVP).
 
 Orchestrates the full end-to-end run:
   load usage logs
@@ -77,7 +77,7 @@ def main() -> None:
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Weka AI — detect model overkill waste in LLM usage logs.",
+        description="GetWeka AI — detect model overkill waste in LLM usage logs.",
     )
     parser.add_argument(
         "--input",
@@ -122,7 +122,7 @@ def _print_summary(
 ) -> None:
     total_savings = sum(f.estimated_monthly_savings_usd for f in finding_records)
     print(
-        f"\nWeka analysis complete.\n"
+        f"\nGetWeka analysis complete.\n"
         f"  Events loaded:          {event_count:,}\n"
         f"  Candidates detected:    {candidate_count:,}\n"
         f"  Findings generated:     {finding_count:,}\n"

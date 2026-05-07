@@ -1,4 +1,4 @@
-# Weka AI Spend Intelligence Report
+# GetWeka AI Spend Intelligence Report
 
 _Generated: 2026-05-07 09:07 UTC_
 

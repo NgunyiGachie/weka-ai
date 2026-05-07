@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 
 const REPORT_LINES = [
-  { t: '# Weka AI Spend Intelligence Report', c: 'text-zinc-100 text-sm font-semibold' },
+  { t: '# GetWeka AI Spend Intelligence Report', c: 'text-zinc-100 text-sm font-semibold' },
   { t: '', c: '' },
   { t: '_Generated: 2026-05-06 11:39 UTC_', c: 'text-zinc-600 text-xs italic' },
   { t: '', c: '' },

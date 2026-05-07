@@ -178,7 +178,7 @@ export default function Architecture() {
           <div className="mt-8">
             <img
               src="/assets/pipeline.png"
-              alt="Weka pipeline architecture diagram"
+              alt="GetWeka pipeline architecture diagram"
               className="w-full rounded-xl border border-zinc-800 opacity-90"
               onError={e => { e.currentTarget.style.display = 'none' }}
             />

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, FileText, ChevronRight } from 'lucide-react'
 
 const LINES = [
-  { t: '$ weka analyze --input usage_logs.csv --day-span 7', c: 'text-zinc-300' },
+  { t: '$ getweka analyze --input usage_logs.csv --day-span 7', c: 'text-zinc-300' },
   { t: '', c: '' },
   { t: 'Loading events...', c: 'text-zinc-600' },
   { t: '─────────────────────────────────────────────', c: 'text-zinc-800' },
@@ -40,7 +40,7 @@ function Terminal() {
         <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
         <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
         <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-        <span className="ml-3 text-xs font-mono text-zinc-600">weka · terminal</span>
+        <span className="ml-3 text-xs font-mono text-zinc-600">getweka · terminal</span>
       </div>
       <div className="bg-zinc-950 p-5 font-mono text-[12px] leading-[1.7] overflow-x-auto">
         {LINES.slice(0, count).map((line, i) => (
@@ -78,7 +78,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-[15px] text-zinc-400 leading-relaxed mb-8 max-w-md">
-              Weka analyzes LLM API usage logs to identify model overkill, estimate
+              GetWeka analyzes LLM API usage logs to identify model overkill, estimate
               optimization savings, and validate whether cheaper models produce equivalent
               output — before routing changes are made.
             </p>

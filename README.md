@@ -1,8 +1,8 @@
-# Weka AI
+# GetWeka AI
 
 **AI FinOps for LLM-powered products.**
 
-Weka detects wasteful AI API spending in production usage logs — specifically the patterns where expensive flagship models are doing work that cheaper models handle just as well. It runs entirely offline, requires no additional APIs, and produces actionable engineering reports.
+GetWeka detects wasteful AI API spending in production usage logs — specifically the patterns where expensive flagship models are doing work that cheaper models handle just as well. It runs entirely offline, requires no additional APIs, and produces actionable engineering reports.
 
 ---
 
@@ -25,13 +25,13 @@ Usage logs from OpenAI, Anthropic, and Google tell you what you spent. They don'
 3. Estimate what a cheaper model would have cost
 4. Validate that the cheaper model's output quality is acceptable
 
-Weka automates all four steps.
+GetWeka automates all four steps.
 
 ---
 
 ## Detection Philosophy
 
-Weka uses a staged approach to avoid false positives and fabricated numbers.
+GetWeka uses a staged approach to avoid false positives and fabricated numbers.
 
 ```
 Stage 1   →  Statistical heuristics (offline, fast)
@@ -64,7 +64,7 @@ The MVP evaluator is deterministic and offline: normalized text comparison for l
 
 ## Architecture
 
-![Weka pipeline architecture](assets/pipeline.png)
+![GetWeka pipeline architecture](assets/pipeline.png)
 
 The pipeline is linear and stateless. Each stage receives a well-typed input and returns a well-typed output. No stage knows how its inputs were produced — the ingestion layer hands off plain dicts, the detection layer hands off dataclasses, the reporting layer receives only `FindingRecord` objects. Stage 2 (quality evaluation) is invoked separately, after findings are surfaced.
 
@@ -75,7 +75,7 @@ The pipeline is linear and stateless. Each stage receives a well-typed input and
 Running the pipeline on a synthetic enterprise workload (5,000 events, 7-day window):
 
 ```
-Weka analysis complete.
+GetWeka analysis complete.
   Events loaded:          5,000
   Candidates detected:    8
   Findings generated:     8
@@ -231,7 +231,7 @@ Additional fields (`request_id`, `timestamp`, `provider`) are accepted and passe
 
 ## Supported Providers and Models
 
-Weka uses partial name matching, so versioned model identifiers (`claude-opus-4-7`, `gpt-4o-2024-05-13`) resolve correctly.
+GetWeka uses partial name matching, so versioned model identifiers (`claude-opus-4-7`, `gpt-4o-2024-05-13`) resolve correctly.
 
 | Provider | Flagship | Mid | Economy |
 |---|---|---|---|

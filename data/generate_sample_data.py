@@ -1,5 +1,5 @@
 """
-Generate a large synthetic LLM usage dataset for Weka pipeline demos.
+Generate a large synthetic LLM usage dataset for GetWeka pipeline demos.
 
 Produces realistic event distributions across both model-overkill candidates
 (flagship models on low-complexity tasks) and baseline traffic that should not

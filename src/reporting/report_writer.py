@@ -71,7 +71,7 @@ def _build_report(findings: List[FindingRecord]) -> str:
 
 
 def _section_title(timestamp: str) -> str:
-    return f"# Weka AI Spend Intelligence Report\n\n_Generated: {timestamp}_"
+    return f"# GetWeka AI Spend Intelligence Report\n\n_Generated: {timestamp}_"
 
 
 def _section_executive_summary(findings: List[FindingRecord]) -> str:

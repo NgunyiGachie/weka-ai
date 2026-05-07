@@ -41,7 +41,7 @@ export default function StagedValidation() {
             Cost reduction without quality validation<br className="hidden md:block" /> is an incident waiting to happen.
           </h2>
           <p className="text-zinc-400 text-[15px] max-w-2xl leading-relaxed">
-            Weka separates cost opportunity from optimization safety. Stage 1 tells you where
+            GetWeka separates cost opportunity from optimization safety. Stage 1 tells you where
             savings exist. Stage 2 confirms the cheaper model produces acceptable output before
             any routing change is recommended.
           </p>
@@ -83,7 +83,7 @@ export default function StagedValidation() {
               <div className="w-5 h-5 rounded-full bg-emerald-900/50 border border-emerald-800/60 flex items-center justify-center flex-shrink-0">
                 <Check className="w-3 h-3 text-emerald-500" />
               </div>
-              <span className="text-sm font-medium text-zinc-300">Weka's staged approach</span>
+              <span className="text-sm font-medium text-zinc-300">GetWeka's staged approach</span>
             </div>
             <ul className="space-y-3">
               {WITH.map(item => (

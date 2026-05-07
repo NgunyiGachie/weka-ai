@@ -17,7 +17,7 @@ export default function CTA() {
             Start with your own usage logs.
           </h2>
           <p className="text-zinc-400 text-[15px] leading-relaxed mb-8">
-            Weka runs entirely offline — no accounts, no data upload required. Point it at a CSV or JSON
+            GetWeka runs entirely offline — no accounts, no data upload required. Point it at a CSV or JSON
             export from your provider and get a findings report in under a minute.
           </p>
 

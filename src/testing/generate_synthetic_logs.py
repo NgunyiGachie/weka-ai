@@ -1,7 +1,7 @@
 """
-Synthetic LLM usage log generator for Weka pipeline testing and demos.
+Synthetic LLM usage log generator for GetWeka pipeline testing and demos.
 
-Produces a CSV file that matches the Weka ingestion schema:
+Produces a CSV file that matches the GetWeka ingestion schema:
     request_id, timestamp, provider, model, input_tokens, output_tokens, cost_usd,
     feature_tag, task_type
 
@@ -13,7 +13,7 @@ Generates three categories of traffic:
 Legitimate routes include high-context enterprise workloads (legal analysis, financial
 synthesis, multi-document reasoning) with token distributions that match real enterprise
 usage. This creates a realistic FinOps picture: large total spend, a subset of which
-is wasteful routing that the Weka pipeline can flag and remediate.
+is wasteful routing that the GetWeka pipeline can flag and remediate.
 
 Events are spread across the last 7 days. Run the pipeline with --day-span 7 to project
 costs correctly to a 30-day month.
@@ -23,7 +23,7 @@ Usage:
     python src/testing/generate_synthetic_logs.py --events 10000
     python src/testing/generate_synthetic_logs.py --output data/generated/custom.csv --seed 7
 
-Then run the Weka pipeline:
+Then run the GetWeka pipeline:
     python src/main.py --input data/generated/synthetic_usage_logs.csv --day-span 7
 """
 from __future__ import annotations
@@ -218,7 +218,7 @@ def _print_summary(
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate synthetic LLM usage logs for Weka pipeline demos.",
+        description="Generate synthetic LLM usage logs for GetWeka pipeline demos.",
     )
     parser.add_argument(
         "--events",
