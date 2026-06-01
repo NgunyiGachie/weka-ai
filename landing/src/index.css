@@ -29,4 +29,15 @@
   .section-divider {
     @apply border-t border-zinc-800/60;
   }
+
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .mono-label {
+    @apply font-mono text-[10px] text-zinc-600 uppercase tracking-wider;
+  }
 }

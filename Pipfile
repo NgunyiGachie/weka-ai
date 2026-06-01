@@ -4,9 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-anthropic = ">=0.40.0"
 pydantic = ">=2.0.0"
-python-dotenv = ">=1.0.0"
+httpx = "*"
 
 [dev-packages]
 

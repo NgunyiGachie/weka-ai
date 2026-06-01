@@ -2,7 +2,7 @@
 GetWeka AI — Model Overkill detection pipeline (MVP).
 
 Orchestrates the full end-to-end run:
-  load usage logs
+  load usage logs  (or fetch from a provider connector)
   → find heuristic candidates
   → estimate model overkill savings
   → normalize findings
@@ -12,6 +12,7 @@ Orchestrates the full end-to-end run:
 Usage:
     python src/main.py --input data/sample_usage_logs.csv
     python src/main.py --input data/sample_usage_logs.csv --day-span 7
+    python src/main.py --connector daraja --api-key dk_free_xxx
 """
 from __future__ import annotations
 
@@ -33,16 +34,22 @@ def main() -> None:
     args = _parse_args()
 
     # ------------------------------------------------------------------
-    # Load
+    # Load — two completely independent paths, never merged prematurely
     # ------------------------------------------------------------------
-    try:
-        events = load_usage_logs(args.input)
-    except FileNotFoundError:
-        print(f"Error: input file not found — {args.input}", file=sys.stderr)
-        sys.exit(1)
+    if args.connector:
+        events, canonical_events = _load_from_connector(args.connector, args.api_key)
+        source_label = f"connector:{args.connector}"
+    else:
+        canonical_events = None
+        try:
+            events = load_usage_logs(args.input)
+        except FileNotFoundError:
+            print(f"Error: input file not found — {args.input}", file=sys.stderr)
+            sys.exit(1)
+        source_label = args.input
 
     if not events:
-        print(f"Warning: no events loaded from {args.input}. Producing empty outputs.")
+        print(f"Warning: no events loaded from {source_label}. Producing empty outputs.")
 
     # ------------------------------------------------------------------
     # Detect
@@ -70,6 +77,12 @@ def main() -> None:
         report_output=args.report_output,
     )
 
+    # ------------------------------------------------------------------
+    # Observability pipeline (connector path only — independent of cost pipeline)
+    # ------------------------------------------------------------------
+    if canonical_events is not None:
+        _run_observability(canonical_events, args)
+
 
 # ---------------------------------------------------------------------------
 # Private helpers
@@ -79,10 +92,26 @@ def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="GetWeka AI — detect model overkill waste in LLM usage logs.",
     )
-    parser.add_argument(
+
+    # Mutually exclusive load sources: file-based (existing) vs connector (new)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument(
         "--input",
-        required=True,
+        default=None,
         help="Path to usage log file (CSV or JSON).",
+    )
+    source.add_argument(
+        "--connector",
+        default=None,
+        choices=["daraja"],
+        help="Provider connector to use instead of a local file (e.g. daraja).",
+    )
+
+    parser.add_argument(
+        "--api-key",
+        default=None,
+        dest="api_key",
+        help="API key for the selected connector (required when --connector is used).",
     )
     parser.add_argument(
         "--day-span",
@@ -103,7 +132,94 @@ def _parse_args() -> argparse.Namespace:
         dest="report_output",
         help="Output path for Markdown report (default: outputs/report.md).",
     )
-    return parser.parse_args()
+
+    args = parser.parse_args()
+
+    if args.connector and not args.api_key:
+        parser.error(f"--api-key is required when --connector {args.connector} is used.")
+
+    return args
+
+
+def _load_from_connector(connector_name: str, api_key: str):
+    """
+    Instantiate the named connector and fetch events.
+
+    Returns a tuple of:
+      - list[dict]          pipeline dicts for the existing cost detection engine
+      - list[CanonicalEvent] for the observability pipeline
+
+    The two are kept separate so the cost pipeline never sees CanonicalEvent
+    internals, and the observability pipeline gets the typed objects it needs.
+    """
+    from src.connectors.daraja_connector import DarajaConnector  # local import — zero startup cost when not used
+
+    _CONNECTORS = {
+        "daraja": lambda: DarajaConnector(api_key=api_key),
+    }
+
+    connector = _CONNECTORS[connector_name]()
+    canonical_events = connector.fetch_events()
+    pipeline_dicts = [_canonical_to_pipeline_dict(e) for e in canonical_events]
+    return pipeline_dicts, canonical_events
+
+
+def _run_observability(canonical_events: list, args) -> None:
+    """
+    Run all observability routines on CanonicalEvent objects and write outputs.
+
+    Completely independent of the cost pipeline. Writes to separate files:
+      outputs/observability_findings.json
+      outputs/observability_report.md
+
+    Does not modify findings.json or report.md.
+    """
+    from src.analysis.observability import workload_concentration, confidence_profiling, routing_analysis
+    from src.reports.observability_report import write_observability_report, observability_findings_to_json
+
+    obs_findings = (
+        workload_concentration(canonical_events)
+        + confidence_profiling(canonical_events)
+        + routing_analysis(canonical_events)
+    )
+
+    obs_json_path = "outputs/observability_findings.json"
+    obs_report_path = "outputs/observability_report.md"
+
+    _write_json_output(observability_findings_to_json(obs_findings), obs_json_path)
+    write_observability_report(obs_findings, output_path=obs_report_path)
+
+    print(
+        f"\n  Observability findings:    {len(obs_findings)}\n"
+        f"  Observability JSON:        {obs_json_path}\n"
+        f"  Observability report:      {obs_report_path}"
+    )
+
+
+def _canonical_to_pipeline_dict(event) -> dict:
+    """
+    Convert a CanonicalEvent into the dict shape load_usage_logs() produces.
+
+    Fields the provider does not expose are None. The downstream heuristic
+    engine already handles None/missing required fields by silently skipping
+    the event — no special-casing needed here.
+    """
+    return {
+        "model": event.model,
+        "task_type": event.task_type,
+        "feature_tag": None,          # not exposed by Daraja
+        "input_tokens": event.input_tokens,
+        "output_tokens": event.output_tokens,
+        "cost_usd": event.cost_usd,
+        # extra connector fields preserved for future analysis routines
+        "provider": event.provider,
+        "model_version": event.model_version,
+        "source_language": event.source_language,
+        "target_language": event.target_language,
+        "language_pair": event.language_pair,
+        "confidence": event.confidence,
+        "request_id": event.request_id,
+    }
 
 
 def _write_json_output(json_str: str, output_path: str) -> None:
